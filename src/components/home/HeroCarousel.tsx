@@ -17,9 +17,11 @@ function SlideImage({ slide, eager }: { slide: HeroSlide; eager: boolean }) {
       onLoad={() => setState("loaded")}
       onError={() => setState("failed")}
       className={cn(
-        "absolute inset-y-0 right-0 h-full w-[62%] object-cover transition-opacity duration-500",
-        "[mask-image:linear-gradient(to_right,transparent,black_45%)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_45%)]",
-        slide.focal ?? "object-center",
+        "absolute inset-y-0 right-0 h-full transition-opacity duration-500",
+        slide.fit === "contain"
+          ? "w-[46%] object-contain object-right p-3 drop-shadow-[0_10px_18px_rgba(0,0,0,0.35)] sm:w-[40%]"
+          : "w-[62%] object-cover [mask-image:linear-gradient(to_right,transparent,black_45%)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_45%)]",
+        slide.fit === "contain" ? null : slide.focal ?? "object-center",
         state === "loaded" ? "opacity-100" : "opacity-0",
       )}
     />

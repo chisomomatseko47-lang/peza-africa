@@ -28,6 +28,8 @@ export default function PromoBannerCard({ banner, variant = "department", priori
   const isLead = variant === "lead";
   const showImage = Boolean(banner.image) && imageState !== "failed";
   const title = t(banner.titleKey);
+  // Department cards with a product cut-out: picture in the top half, short copy below (no overlap on phones).
+  const cutoutTile = !isLead && banner.fit === "contain" && showImage;
 
   return (
     <Link
@@ -68,8 +70,10 @@ export default function PromoBannerCard({ banner, variant = "department", priori
           onError={() => setImageState("failed")}
           className={cn(
             "absolute inset-0 -z-10 h-full w-full transition-[opacity,transform] duration-500 group-hover:scale-[1.03]",
-            banner.fit === "contain" ? "object-contain p-4 pb-[38%]" : "object-cover",
-            banner.focal ?? "object-center",
+            cutoutTile
+              ? "!inset-auto right-0 top-0 h-[54%] w-full object-contain object-right-bottom px-3 pt-3 drop-shadow-[0_8px_14px_rgba(0,0,0,0.35)]"
+              : banner.fit === "contain" ? "object-contain p-4 pb-[38%]" : "object-cover",
+            cutoutTile ? null : banner.focal ?? "object-center",
             imageState === "loaded" ? "opacity-100" : "opacity-0",
           )}
         />
@@ -108,6 +112,7 @@ export default function PromoBannerCard({ banner, variant = "department", priori
           className={cn(
             "mt-1 text-white/85",
             isLead ? "line-clamp-2 max-w-[28ch] text-sm sm:text-[15px]" : "line-clamp-2 text-[11px] leading-snug sm:text-xs",
+            cutoutTile && "sr-only",
           )}
         >
           {t(banner.subtitleKey)}
