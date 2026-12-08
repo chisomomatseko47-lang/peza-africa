@@ -105,7 +105,15 @@ export default function Home() {
       <section aria-labelledby="home-departments" className="mt-6 px-3 sm:px-4">
         <h2 id="home-departments" className="mb-2.5 text-lg font-extrabold text-slate-800">{t("home.departments.title")}</h2>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
-          {DEPARTMENT_BANNERS.map((banner) => <PromoBannerCard key={banner.id} banner={banner} variant="department" />)}
+          {DEPARTMENT_BANNERS.map((banner, i) => (
+            <PromoBannerCard
+              key={banner.id}
+              banner={banner}
+              variant="department"
+              // An odd card out on the 2-column phone grid spans the full width instead of sitting alone.
+              className={DEPARTMENT_BANNERS.length % 2 === 1 && i === DEPARTMENT_BANNERS.length - 1 ? "col-span-2 aspect-[2/1] sm:col-span-1 sm:aspect-square" : undefined}
+            />
+          ))}
         </div>
       </section>
 
