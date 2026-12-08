@@ -1,7 +1,4 @@
-import {
-  Smartphone, Sun, Sprout, Wrench, Beef, Car, Shirt, LineChart, Briefcase, Factory, Laptop, Home as HomeIcon,
-  ShoppingBasket, type LucideIcon,
-} from "lucide-react";
+import { Smartphone, Sun, Sprout, Wrench, Beef, Car, Shirt, Briefcase, Factory, type LucideIcon } from "lucide-react";
 import type { TranslationKey } from "@/lib/i18n";
 
 /**
@@ -30,32 +27,43 @@ export interface PromoBanner {
   focal?: string;
 }
 
-/** Large 4:5 cards in the swipeable lead rail (storefront + market tie-ins). */
-export const LEAD_BANNERS: readonly PromoBanner[] = [
-  {
-    id: "lead-electronics", to: "/electronics", titleKey: "dept.electronics.title", subtitleKey: "dept.electronics.subtitle",
-    ctaKey: "home.cta.shop_now", badgeKey: "home.badge.layby", icon: Laptop, gradient: "from-slate-950 via-slate-800 to-orange-700",
-    image: "https://images.unsplash.com/photo-1468495244123-6c6c332eeece?auto=format&fit=crop&w=1080&q=80", fit: "cover", focal: "object-center",
-  },
-  {
-    id: "lead-fashion", to: "/fashion", titleKey: "dept.clothing.title", subtitleKey: "dept.clothing.subtitle",
-    ctaKey: "home.cta.shop_now", badgeKey: "home.badge.local", icon: Shirt, gradient: "from-fuchsia-950 via-purple-900 to-rose-700",
-    image: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1080&q=80", fit: "cover", focal: "object-[60%_center]",
-  },
-  {
-    id: "lead-groceries", to: "/groceries", titleKey: "dept.groceries.title", subtitleKey: "dept.groceries.subtitle",
-    ctaKey: "home.cta.shop_now", icon: ShoppingBasket, gradient: "from-green-950 via-green-800 to-lime-600",
-    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1080&q=80", fit: "cover", focal: "object-center",
-  },
-  {
-    id: "lead-home", to: "/home", titleKey: "dept.home.title", subtitleKey: "dept.home.subtitle",
-    ctaKey: "home.cta.shop_now", badgeKey: "home.badge.layby", icon: HomeIcon, gradient: "from-emerald-950 via-emerald-800 to-amber-600",
-    image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1080&q=80", fit: "cover", focal: "object-center",
-  },
-  {
-    id: "lead-market", to: "/market-prices", titleKey: "dept.market.title", subtitleKey: "dept.market.subtitle",
-    ctaKey: "home.cta.explore", badgeKey: "home.badge.daily", icon: LineChart, gradient: "from-[#3E2723] via-[#5D4037] to-amber-600",
-  },
+/** Wide hero carousel slides: gradient base, photo faded in on the right, live text on the left. */
+export interface HeroSlide {
+  id: string;
+  to: string;
+  eyebrowKey: TranslationKey;
+  titleKey: TranslationKey;
+  subtitleKey: TranslationKey;
+  ctaKey: TranslationKey;
+  /** Tailwind gradient stops, e.g. "from-blue-700 via-blue-600 to-indigo-500". */
+  gradient: string;
+  image?: string;
+  focal?: string;
+}
+
+const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`;
+
+export const HERO_SLIDES: readonly HeroSlide[] = [
+  { id: "tech", to: "/electronics", eyebrowKey: "hero.tech.eyebrow", titleKey: "hero.tech.title", subtitleKey: "hero.tech.subtitle", ctaKey: "hero.tech.cta", gradient: "from-[#1e40af] via-[#2563eb] to-[#4f46e5]", image: unsplash("photo-1468495244123-6c6c332eeece"), focal: "object-center" },
+  { id: "fashion", to: "/fashion", eyebrowKey: "hero.fashion.eyebrow", titleKey: "hero.fashion.title", subtitleKey: "hero.fashion.subtitle", ctaKey: "hero.fashion.cta", gradient: "from-[#701a75] via-[#a21caf] to-[#e11d48]", image: unsplash("photo-1445205170230-053b83016050"), focal: "object-[65%_center]" },
+  { id: "home", to: "/home", eyebrowKey: "hero.home.eyebrow", titleKey: "hero.home.title", subtitleKey: "hero.home.subtitle", ctaKey: "hero.home.cta", gradient: "from-[#064e3b] via-[#047857] to-[#0d9488]", image: unsplash("photo-1556911220-bff31c812dba"), focal: "object-center" },
+  { id: "solar", to: "/shop?q=solar", eyebrowKey: "hero.solar.eyebrow", titleKey: "hero.solar.title", subtitleKey: "hero.solar.subtitle", ctaKey: "hero.solar.cta", gradient: "from-[#9a3412] via-[#ea580c] to-[#f59e0b]", image: "/banners/solar.webp", focal: "object-center" },
+  { id: "farm", to: "/agro", eyebrowKey: "hero.farm.eyebrow", titleKey: "hero.farm.title", subtitleKey: "hero.farm.subtitle", ctaKey: "hero.farm.cta", gradient: "from-[#14532d] via-[#15803d] to-[#65a30d]", image: unsplash("photo-1542838132-92c53300491e"), focal: "object-center" },
+] as const;
+
+/** Slim full-width promo strips between sections. */
+export interface PromoStripConfig {
+  id: string;
+  to: string;
+  titleKey: TranslationKey;
+  subtitleKey: TranslationKey;
+  gradient: string;
+  image?: string;
+}
+
+export const PROMO_STRIPS: readonly PromoStripConfig[] = [
+  { id: "beauty", to: "/beauty", titleKey: "promo.beauty.title", subtitleKey: "promo.beauty.subtitle", gradient: "from-[#e8796b] via-[#f09a85] to-[#f7c6b0]", image: unsplash("photo-1596462502278-27bfdc403348") },
+  { id: "groceries", to: "/groceries", titleKey: "promo.groceries.title", subtitleKey: "promo.groceries.subtitle", gradient: "from-[#166534] via-[#16a34a] to-[#86efac]", image: unsplash("photo-1542838132-92c53300491e") },
 ] as const;
 
 /** Square 1:1 department cards. The seven core departments, then the platform tie-ins. */

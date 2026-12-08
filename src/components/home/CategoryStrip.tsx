@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { LayoutGrid } from "lucide-react";
+import { LayoutGrid, ArrowRight } from "lucide-react";
 import ScrollStrip from "@/components/ScrollStrip";
 import { useLanguage } from "@/lib/i18n";
 import { categoryPath } from "../../../shared/seoCategories";
@@ -22,6 +22,18 @@ const ICON_BY_SLUG: Record<string, string> = {
   books: "1f4da", services: "1f6e0", "sports-fitness": "26bd",
 };
 
+/** Pastel ring + fill per category, like a native app's icon shelf. */
+const TINT_BY_SLUG: Record<string, string> = {
+  agro: "bg-green-100 ring-green-300/70", agriculture: "bg-green-100 ring-green-300/70",
+  auto: "bg-red-100 ring-red-300/70", cars: "bg-red-100 ring-red-300/70", bikes: "bg-red-100 ring-red-300/70",
+  "baby-kids": "bg-amber-100 ring-amber-300/70", beauty: "bg-pink-100 ring-pink-300/70",
+  electronics: "bg-sky-100 ring-sky-300/70", fashion: "bg-orange-100 ring-orange-300/70",
+  groceries: "bg-lime-100 ring-lime-300/70", home: "bg-violet-100 ring-violet-300/70",
+  books: "bg-indigo-100 ring-indigo-300/70", services: "bg-slate-100 ring-slate-300/70",
+  "sports-fitness": "bg-teal-100 ring-teal-300/70",
+};
+const DEFAULT_TINT = "bg-slate-100 ring-slate-300/70";
+
 function iconCode(cat: StripCategory): string | null {
   if (ICON_BY_SLUG[cat.slug]) return ICON_BY_SLUG[cat.slug];
   const n = cat.name.toLowerCase();
@@ -41,7 +53,7 @@ function CategoryIcon({ cat }: { cat: StripCategory }) {
       aria-hidden
       loading="lazy"
       onError={() => setFailed(true)}
-      className="h-11 w-11 object-contain drop-shadow-[0_4px_4px_rgba(15,23,42,0.16)]"
+      className="h-10 w-10 object-contain drop-shadow-[0_4px_4px_rgba(15,23,42,0.16)] sm:h-14 sm:w-14"
     />
   );
 }
@@ -56,18 +68,21 @@ export default function CategoryStrip({ categories }: { categories: readonly Str
 
   return (
     <section aria-labelledby="home-categories" className="pt-3">
-      <h2 id="home-categories" className="mb-2 px-3 text-base font-extrabold text-slate-800 sm:px-4">{t("home.categories.title")}</h2>
-      <ScrollStrip label={t("home.categories.title")} rowClassName="gap-2 px-3 pb-1 sm:gap-3 sm:px-4">
+      <div className="mb-2 flex items-center justify-between px-3 sm:px-4">
+        <h2 id="home-categories" className="text-[13px] font-extrabold uppercase tracking-wide text-slate-800">{t("home.categories.title")}</h2>
+        <Link to="/shop" className="inline-flex min-h-[36px] items-center gap-1 text-[13px] font-semibold text-slate-500 hover:text-peza-orange">{t("home.see_all")} <ArrowRight className="h-3.5 w-3.5" aria-hidden /></Link>
+      </div>
+      <ScrollStrip label={t("home.categories.title")} rowClassName="gap-1.5 px-3 pb-1 sm:gap-3 sm:px-4">
         {list.map((cat) => (
           <Link
             key={cat.slug}
             to={categoryPath(cat.slug)}
-            className="flex w-[76px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl py-1 transition-transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-peza-orange sm:w-[88px]"
+            className="flex w-[70px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl py-1 transition-transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-peza-orange sm:w-[88px]"
           >
-            <span className="grid h-[60px] w-[60px] place-items-center rounded-full border border-slate-200/90 bg-[radial-gradient(circle_at_32%_24%,#fff_0_22%,#f8fbff_47%,#eaf3ff_100%)] shadow-[0_6px_15px_rgba(37,99,235,0.10)] sm:h-[68px] sm:w-[68px]">
+            <span className={`grid h-[58px] w-[58px] place-items-center rounded-full ring-2 ring-inset shadow-[0_4px_12px_rgba(15,23,42,0.08)] sm:h-[72px] sm:w-[72px] ${TINT_BY_SLUG[cat.slug] ?? DEFAULT_TINT}`}>
               <CategoryIcon cat={cat} />
             </span>
-            <span className="line-clamp-2 min-h-[2.4em] w-full text-center text-[11px] font-semibold leading-[1.2] text-slate-700 [hyphens:none] [overflow-wrap:normal] sm:text-xs">
+            <span className="line-clamp-2 w-full text-center text-[11.5px] font-medium leading-[1.15] text-slate-800 [hyphens:none] [overflow-wrap:normal] sm:text-[13px]">
               {cat.name}
             </span>
           </Link>

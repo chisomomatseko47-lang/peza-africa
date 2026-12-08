@@ -1,15 +1,18 @@
 import { Link, useNavigate } from "react-router";
-import { ChevronRight, Flame, Target, Zap, TrendingUp, TrendingDown, Minus } from "lucide-react";
+import { ChevronRight, Flame, Target, TrendingUp, TrendingDown, Minus } from "lucide-react";
 import { trpc } from "@/providers/trpc";
 import PremiumProductCard from "@/components/PremiumProductCard";
 import PromoBannerCard from "@/components/PromoBannerCard";
 import ScrollStrip from "@/components/ScrollStrip";
 import CategoryStrip from "@/components/home/CategoryStrip";
 import BrandStrip from "@/components/home/BrandStrip";
+import HeroCarousel from "@/components/home/HeroCarousel";
+import FlashDeals from "@/components/home/FlashDeals";
+import PromoStrip from "@/components/home/PromoStrip";
 import HomeStories from "@/components/stories/HomeStories";
 import { getShopDestination } from "@/lib/shopNavigation";
 import { useLanguage } from "@/lib/i18n";
-import { LEAD_BANNERS, DEPARTMENT_BANNERS } from "@/data/departments";
+import { HERO_SLIDES, PROMO_STRIPS, DEPARTMENT_BANNERS } from "@/data/departments";
 import { FALLBACK_CATEGORIES } from "@/data/fallbackCatalog";
 
 const CATEGORY_ROWS = [
@@ -94,26 +97,9 @@ export default function Home() {
       <CategoryStrip categories={categoryList} />
       <BrandStrip />
 
-      {/* Lead rail: tall 4:5 live-code banners, swipeable on phones, three across on desktop. */}
-      <section aria-labelledby="home-featured" className="mt-4">
-        <h2 id="home-featured" className="mb-2 px-3 text-base font-extrabold text-slate-800 sm:px-4">{t("home.featured.title")}</h2>
-        <ScrollStrip label={t("home.featured.title")} rowClassName="gap-3 px-3 pb-1 sm:px-4">
-          {LEAD_BANNERS.map((banner, i) => (
-            <PromoBannerCard key={banner.id} banner={banner} variant="lead" priority={i === 0} className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[31%]" />
-          ))}
-        </ScrollStrip>
-      </section>
-
-      {dealProducts.length > 0 && <section className="mt-5">
-        <div className="mb-2.5 flex items-center gap-2 px-3 sm:px-4">
-          <Zap className="h-5 w-5 shrink-0 fill-peza-orange text-peza-orange" />
-          <h2 className="text-lg font-extrabold text-slate-800">Flash Deals</h2>
-          <button onClick={goToShop} className="ml-auto flex min-h-[44px] items-center gap-0.5 text-sm font-bold text-peza-orange">View all <ChevronRight className="h-4 w-4" /></button>
-        </div>
-        <ScrollStrip label="Flash Deals" rowClassName="items-stretch gap-2.5 px-3 pb-1 sm:gap-3 sm:px-4">
-          {dealProducts.slice(0, 10).map((p) => <div key={p.id} className={`${RAIL_CARD} flex`}><PremiumProductCard product={p} /></div>)}
-        </ScrollStrip>
-      </section>}
+      <HeroCarousel slides={HERO_SLIDES} />
+      <FlashDeals products={dealProducts} onViewAll={goToShop} />
+      <PromoStrip strip={PROMO_STRIPS[0]} />
 
       {/* Departments: square live-code cards in a grid. */}
       <section aria-labelledby="home-departments" className="mt-6 px-3 sm:px-4">
@@ -129,6 +115,7 @@ export default function Home() {
       <ProductRail title={CATEGORY_ROWS[1].title} products={fashionProducts} to="/fashion" />
       <ProductRail title={CATEGORY_ROWS[2].title} products={beautyProducts} to="/beauty" />
       <ProductRail title={CATEGORY_ROWS[3].title} products={homeProducts} to="/home" />
+      <PromoStrip strip={PROMO_STRIPS[1]} />
       <ProductRail title={CATEGORY_ROWS[4].title} products={groceryProducts} to="/groceries" />
       <ProductRail title={CATEGORY_ROWS[5].title} products={babyProducts} to="/baby-kids" />
       <ProductRail title={CATEGORY_ROWS[6].title} products={agroProducts} to="/agro" />
