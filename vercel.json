@@ -1,0 +1,26 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/llms.txt", "destination": "/api/llms" },
+    { "source": "/api/(.*)", "destination": "/api/[...path]" },
+    { "source": "/((?!api/).*)", "destination": "/api/page?path=$1" }
+  ],
+  "headers": [
+    { "source": "/assets/index-(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ],
+  "crons": [
+    { "path": "/api/cron/market-prices", "schedule": "0 5 * * *" },
+    { "path": "/api/cron/opportunities", "schedule": "30 4 * * *" },
+    { "path": "/api/cron/seo-daily", "schedule": "0 4 * * *" },
+    { "path": "/api/cron/seo-sync", "schedule": "15 4 * * *" },
+    { "path": "/api/cron/seo-weekly", "schedule": "30 4 * * 1" },
+    { "path": "/api/cron/seo-monthly", "schedule": "30 5 1 * *" },
+    { "path": "/api/cron/bot-catalog", "schedule": "45 4 * * *" }
+  ],
+  "functions": {
+    "api/[...path].ts": { "maxDuration": 30 }
+  }
+}

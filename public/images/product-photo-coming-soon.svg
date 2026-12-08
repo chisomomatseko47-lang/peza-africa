@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Photo coming soon">
+  <rect width="600" height="600" fill="#f1f5f2"/>
+  <g fill="none" stroke="#9db5a6" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="190" y="215" width="220" height="160" rx="22"/>
+    <path d="M250 215l18-30h64l18 30"/>
+    <circle cx="300" cy="295" r="44"/>
+  </g>
+  <text x="300" y="440" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="30" font-weight="600" fill="#5f7d6b">Photo coming soon</text>
+  <text x="300" y="480" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22" fill="#86a090">Ask the seller on WhatsApp</text>
+</svg>
