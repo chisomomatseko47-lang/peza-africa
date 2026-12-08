@@ -11,7 +11,7 @@ export interface Brand {
   /** Hex colour without '#'. */
   color?: string;
   local?: boolean;
-  /** The icon is the brand's full wordmark: show it alone, wider, with no text beside it. */
+  /** Brand is best known by its wordmark: render the name as bold, tracked type in the brand colour. */
   wordmark?: boolean;
 }
 
@@ -39,7 +39,7 @@ export const POPULAR_BRANDS: readonly Brand[] = [
   { name: "Airtel" },
 ] as const;
 
-function BrandMark({ brand, onFail }: { brand: Brand; onFail?: () => void }) {
+function BrandMark({ brand }: { brand: Brand }) {
   const [failed, setFailed] = useState(false);
   if (!brand.icon || failed) {
     return (
@@ -54,8 +54,8 @@ function BrandMark({ brand, onFail }: { brand: Brand; onFail?: () => void }) {
       alt=""
       aria-hidden
       loading="lazy"
-      onError={() => { setFailed(true); onFail?.(); }}
-      className={brand.wordmark ? "h-4 w-[84px] shrink-0 object-contain" : "h-5 w-5 shrink-0 object-contain"}
+      onError={() => setFailed(true)}
+      className="h-5 w-5 shrink-0 object-contain"
     />
   );
 }
@@ -78,20 +78,17 @@ export default function BrandStrip({ brands = POPULAR_BRANDS }: { brands?: reado
 }
 
 function BrandPill({ brand }: { brand: Brand }) {
-  // A wordmark that fails to load falls back to the normal initial + name layout.
-  const [wordmarkFailed, setWordmarkFailed] = useState(false);
-  const showWordmark = brand.wordmark && brand.icon && !wordmarkFailed;
   return (
           <Link
             to={`/shop?q=${encodeURIComponent(brand.name)}`}
             aria-label={brand.name}
             className="inline-flex h-11 min-w-[96px] shrink-0 snap-start items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-[14px] font-semibold text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition hover:border-peza-orange/50 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-peza-orange"
           >
-            {showWordmark ? (
-              <BrandMark brand={brand} onFail={() => setWordmarkFailed(true)} />
+            {brand.wordmark ? (
+              <span className="whitespace-nowrap text-[15px] font-black uppercase tracking-[0.12em]" style={{ color: `#${brand.color ?? "3E2723"}` }}>{brand.name}</span>
             ) : (
               <>
-                <BrandMark brand={{ ...brand, wordmark: false }} />
+                <BrandMark brand={brand} />
                 <span className="whitespace-nowrap">{brand.name}</span>
               </>
             )}

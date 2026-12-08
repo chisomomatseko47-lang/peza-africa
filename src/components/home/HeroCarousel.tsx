@@ -38,8 +38,12 @@ export default function HeroCarousel({ slides, interval = 5000 }: { slides: read
     const track = trackRef.current;
     if (!track) return;
     const onScroll = () => setActive(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
+    // Keep the current slide aligned when the width changes (rotation, resizing, side panels).
+    const onResize = () => track.scrollTo({ left: Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) * track.clientWidth });
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null;
+    ro?.observe(track);
     track.addEventListener("scroll", onScroll, { passive: true });
-    return () => track.removeEventListener("scroll", onScroll);
+    return () => { track.removeEventListener("scroll", onScroll); ro?.disconnect(); };
   }, []);
 
   const goTo = (i: number) => {
@@ -73,7 +77,7 @@ export default function HeroCarousel({ slides, interval = 5000 }: { slides: read
             aria-label={`${i + 1} of ${slides.length}: ${t(slide.titleKey)}`}
             className={cn(
               "relative isolate block w-full shrink-0 snap-start overflow-hidden bg-gradient-to-br text-white",
-              "aspect-[2/1] min-h-[180px] sm:aspect-[5/2] lg:aspect-[3/1] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white",
+              "aspect-[15/8] min-h-[196px] sm:aspect-[5/2] lg:aspect-[3/1] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white",
               slide.gradient,
             )}
           >
@@ -86,7 +90,7 @@ export default function HeroCarousel({ slides, interval = 5000 }: { slides: read
                 <span className="truncate">{t(slide.eyebrowKey)}</span>
                 <Zap className="h-3 w-3 shrink-0 fill-amber-300 text-amber-300" aria-hidden />
               </p>
-              <h2 className="mt-1.5 text-[22px] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-4xl">{t(slide.titleKey)}</h2>
+              <h2 className="mt-1.5 line-clamp-2 text-[21px] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-4xl">{t(slide.titleKey)}</h2>
               <p className="mt-1 line-clamp-1 text-[11px] text-white/85 sm:text-sm">{t(slide.subtitleKey)}</p>
               <span className="mt-3 inline-flex min-h-[40px] w-fit items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-bold text-slate-900 shadow-lg sm:min-h-[44px] sm:text-sm">
                 {t(slide.ctaKey)} <ArrowRight className="h-4 w-4" aria-hidden />
