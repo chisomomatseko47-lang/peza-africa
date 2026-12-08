@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --peza-brown: 15 53% 10%; --peza-brown-light: 14 29% 25%; --peza-gold: 45 100% 51%; --peza-gold-light: 45 100% 65%; --peza-green: 122 39% 34%; --peza-orange: 25 94% 57%; --peza-red: 4 70% 52%; --peza-cream: 30 33% 96%; --peza-cream-dark: 25 22% 90%;
+    --background: 30 33% 96%; --foreground: 15 53% 10%; --card: 0 0% 100%; --card-foreground: 15 53% 10%; --popover: 0 0% 100%; --popover-foreground: 15 53% 10%; --primary: 25 94% 57%; --primary-foreground: 0 0% 100%; --secondary: 14 29% 25%; --secondary-foreground: 0 0% 100%; --muted: 30 20% 92%; --muted-foreground: 14 15% 45%; --accent: 45 100% 51%; --accent-foreground: 15 53% 10%; --destructive: 4 70% 52%; --destructive-foreground: 0 0% 98%; --border: 25 22% 90%; --input: 25 22% 90%; --ring: 25 94% 57%; --radius: 0.75rem;
+    --sidebar-background: 15 53% 10%; --sidebar-foreground: 30 33% 96%; --sidebar-primary: 25 94% 57%; --sidebar-primary-foreground: 15 53% 10%; --sidebar-accent: 14 29% 25%; --sidebar-accent-foreground: 0 0% 100%; --sidebar-border: 14 29% 20%; --sidebar-ring: 25 94% 57%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  /* iPhone home-indicator / Android gesture bar. */
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  /* Room for the fixed bottom nav (incl. its raised Chat button) + safe area, so content never hides under it. */
+  .pb-nav { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.animate-shimmer { background: linear-gradient(90deg,#ede9e4 25%,#e6e0da 50%,#ede9e4 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+.animate-ticker { animation: ticker 24s linear infinite; }
+.animate-fade-in-up { animation: fadeInUp .4s ease-out forwards; }
+.animate-slide-in { animation: slideIn .3s ease-out forwards; }
+@keyframes tileIn { from { opacity: 0; transform: translateY(28px) rotate(var(--tile-rest-rot,0deg)) scale(.9); } to { opacity: 1; transform: translateY(0) rotate(var(--tile-rest-rot,0deg)) scale(1); } }
+@keyframes tileFloat { 0%,100% { transform: translateY(0) rotate(var(--tile-rest-rot,0deg)); } 50% { transform: translateY(-7px) rotate(var(--tile-float-rot,0deg)); } }
+@keyframes glareSweep { 0% { transform: translateX(-120%) skewX(-15deg); } 100% { transform: translateX(220%) skewX(-15deg); } }
+.tile-enter { opacity: 0; animation: tileIn .6s cubic-bezier(.22,1,.36,1) forwards; }
+.tile-float { animation: tileFloat 5s ease-in-out infinite; }
+.tile-glare { animation: glareSweep 2.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) { .tile-enter,.tile-float,.tile-glare,.animate-ticker { animation: none !important; opacity: 1 !important; transform: none !important; } }
+/* CV builder: print only the CV (Download PDF uses the browser's Save as PDF). */
+@media print {
+  body * { visibility: hidden; }
+  #cv-print, #cv-print * { visibility: visible; }
+  #cv-print { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; }
+  .no-print { display: none !important; }
+  @page { size: A4; margin: 14mm; }
+}

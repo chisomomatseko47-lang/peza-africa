@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npx vite build",
+  "installCommand": "npm ci --no-audit --no-fund",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://shop.peza.africa/api/$1" },
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+  ]
+}
